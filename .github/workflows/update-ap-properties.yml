@@ -1,0 +1,139 @@
+name: Update HouseHunt AP properties
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  update-properties:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Replace seeded properties with Andhra Pradesh listings
+        shell: python
+        run: |
+          from pathlib import Path
+          import re
+
+          path = Path('src/lib/app-data.ts')
+          text = path.read_text(encoding='utf-8')
+
+          replacement = '''const seedProperties: Property[] = [
+            {
+              id: "property-1", owner_id: null, title: "Modern 2BHK Apartment in Vijayawada",
+              description: "Bright and comfortable apartment in Vijayawada with practical amenities for everyday living.",
+              price: 18000, location: "Benz Circle, Vijayawada, Andhra Pradesh", city: "Vijayawada", type: "apartment",
+              bedrooms: 2, bathrooms: 2, area_sqft: 1180,
+              images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1600&q=80","https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1600&q=80"],
+              amenities: ["WiFi","Parking","Power Backup","Security"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00001", created_at: now()
+            },
+            {
+              id: "property-2", owner_id: null, title: "Spacious 3BHK Family Home in Guntur",
+              description: "Well-planned family home in Guntur with convenient access to local amenities.",
+              price: 22000, location: "Brodipet, Guntur, Andhra Pradesh", city: "Guntur", type: "house",
+              bedrooms: 3, bathrooms: 2, area_sqft: 1650,
+              images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80","https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1600&q=80"],
+              amenities: ["Parking","Water Supply","Security"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00002", created_at: now()
+            },
+            {
+              id: "property-3", owner_id: null, title: "Premium 3BHK Villa in Mangalagiri",
+              description: "Spacious villa in Mangalagiri suited for families seeking a peaceful residential setting.",
+              price: 30000, location: "Mangalagiri, Andhra Pradesh", city: "Mangalagiri", type: "villa",
+              bedrooms: 3, bathrooms: 3, area_sqft: 2100,
+              images: ["https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1600&q=80","https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80"],
+              amenities: ["Parking","Garden","Security"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00003", created_at: now()
+            },
+            {
+              id: "property-4", owner_id: null, title: "Comfortable 2BHK Home in Amaravati",
+              description: "Practical rental home in Amaravati with modern essentials for comfortable living.",
+              price: 16000, location: "Amaravati, Andhra Pradesh", city: "Amaravati", type: "house",
+              bedrooms: 2, bathrooms: 2, area_sqft: 1300,
+              images: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1600&q=80","https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=1600&q=80"],
+              amenities: ["Parking","Water Supply","Power Backup"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00004", created_at: now()
+            },
+            {
+              id: "property-5", owner_id: null, title: "Modern 2BHK Apartment in Visakhapatnam",
+              description: "Modern apartment option in Visakhapatnam with convenient residential amenities.",
+              price: 24000, location: "MVP Colony, Visakhapatnam, Andhra Pradesh", city: "Visakhapatnam", type: "apartment",
+              bedrooms: 2, bathrooms: 2, area_sqft: 1250,
+              images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1600&q=80","https://images.unsplash.com/photo-1505873242700-f289a29e1e0f?w=1600&q=80"],
+              amenities: ["Parking","Security","Elevator"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00005", created_at: now()
+            },
+            {
+              id: "property-6", owner_id: null, title: "Family-Friendly 3BHK in Tirupati",
+              description: "Spacious rental home in Tirupati with convenient access to local services.",
+              price: 21000, location: "Tiruchanoor Road, Tirupati, Andhra Pradesh", city: "Tirupati", type: "house",
+              bedrooms: 3, bathrooms: 2, area_sqft: 1750,
+              images: ["https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1600&q=80","https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1600&q=80"],
+              amenities: ["Parking","Water Supply","Security"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00006", created_at: now()
+            },
+            {
+              id: "property-7", owner_id: null, title: "Affordable 1BHK in Kakinada",
+              description: "Compact and comfortable rental home in Kakinada for students or working professionals.",
+              price: 10000, location: "Sarpavaram, Kakinada, Andhra Pradesh", city: "Kakinada", type: "apartment",
+              bedrooms: 1, bathrooms: 1, area_sqft: 700,
+              images: ["https://images.unsplash.com/photo-1554995207-c18c203602cb?w=1600&q=80","https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1600&q=80"],
+              amenities: ["Water Supply","Security"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00007", created_at: now()
+            },
+            {
+              id: "property-8", owner_id: null, title: "Elegant 2BHK Apartment in Rajahmundry",
+              description: "Well-maintained apartment in Rajahmundry with practical amenities for everyday living.",
+              price: 15000, location: "Danavaipeta, Rajahmundry, Andhra Pradesh", city: "Rajahmundry", type: "apartment",
+              bedrooms: 2, bathrooms: 2, area_sqft: 1100,
+              images: ["https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1600&q=80","https://images.unsplash.com/photo-1556909212-d5b604d0c90d?w=1600&q=80"],
+              amenities: ["Parking","Lift","Security"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00008", created_at: now()
+            },
+            {
+              id: "property-9", owner_id: null, title: "Spacious 2BHK Rental in Nellore",
+              description: "Comfortable city home in Nellore with convenient access to local facilities.",
+              price: 14000, location: "Magunta Layout, Nellore, Andhra Pradesh", city: "Nellore", type: "house",
+              bedrooms: 2, bathrooms: 2, area_sqft: 1350,
+              images: ["https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=80","https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1600&q=80"],
+              amenities: ["Parking","Water Supply","Power Backup"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00009", created_at: now()
+            },
+            {
+              id: "property-10", owner_id: null, title: "Modern 2BHK Home in Kurnool",
+              description: "Simple modern rental home in Kurnool designed for comfortable city living.",
+              price: 13000, location: "Nandyal Road, Kurnool, Andhra Pradesh", city: "Kurnool", type: "apartment",
+              bedrooms: 2, bathrooms: 2, area_sqft: 1150,
+              images: ["https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=1600&q=80","https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=1600&q=80"],
+              amenities: ["Parking","Security","Water Supply"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00010", created_at: now()
+            },
+            {
+              id: "property-11", owner_id: null, title: "Budget 1BHK Home in Kadapa",
+              description: "Affordable rental option in Kadapa with essential amenities.",
+              price: 9000, location: "RIMS Road, Kadapa, Andhra Pradesh", city: "Kadapa", type: "house",
+              bedrooms: 1, bathrooms: 1, area_sqft: 750,
+              images: ["https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=1600&q=80","https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1600&q=80"],
+              amenities: ["Water Supply","Parking"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00011", created_at: now()
+            },
+            {
+              id: "property-12", owner_id: null, title: "Family 3BHK House in Anantapur",
+              description: "Spacious family rental in Anantapur with practical living space and amenities.",
+              price: 17000, location: "Ramachandra Nagar, Anantapur, Andhra Pradesh", city: "Anantapur", type: "house",
+              bedrooms: 3, bathrooms: 2, area_sqft: 1600,
+              images: ["https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=1600&q=80","https://images.unsplash.com/photo-1600607687644-c7171b42498b?w=1600&q=80"],
+              amenities: ["Parking","Garden","Water Supply"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00012", created_at: now()
+            },
+          ];'''
+
+          pattern = r"const seedProperties: Property\[\] = \[.*?\n\];"
+          updated, count = re.subn(pattern, replacement, text, count=1, flags=re.S)
+          if count != 1:
+              raise SystemExit('Could not locate seedProperties block')
+          path.write_text(updated, encoding='utf-8')
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/lib/app-data.ts
+          git rm .github/workflows/update-ap-properties.yml
+          git commit -m "Update HouseHunt listings to Andhra Pradesh"
+          git push
