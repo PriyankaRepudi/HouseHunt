@@ -78,100 +78,100 @@ const FALLBACK_IMAGE =
 
 const seedProperties: Property[] = [
   {
-    id: "property-1", owner_id: null, title: "Sunlit Loft on Harbor Street",
-    description: "A bright corner loft with floor-to-ceiling windows, oak floors and a chef's kitchen. Steps from the waterfront promenade, cafes and the metro line.",
-    price: 2450, location: "Harbor Street 42", city: "San Francisco", type: "apartment",
+    id: "property-1", owner_id: null, title: "Modern 2BHK Apartment in Vijayawada",
+    description: "Bright and comfortable apartment in Vijayawada with practical amenities for everyday living.",
+    price: 18000, location: "Benz Circle, Vijayawada, Andhra Pradesh", city: "Vijayawada", type: "apartment",
     bedrooms: 2, bathrooms: 2, area_sqft: 1180,
-    images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1600&q=80","https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1600&q=80","https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1600&q=80"],
-    amenities: ["WiFi","Parking","Air Conditioning","Elevator","Balcony"], status: "approved", owner_name: "Mara Ellison", owner_phone: "+1 (555) 214-8890", created_at: now()
+    images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1600&q=80","https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1600&q=80"],
+    amenities: ["WiFi","Parking","Power Backup","Security"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00001", created_at: now()
   },
   {
-    id: "property-2", owner_id: null, title: "Cedar Hill Villa with Pool",
-    description: "Six-bedroom villa set on a private acre with heated pool, outdoor kitchen and mature cedar gardens. Fully furnished and pet friendly.",
-    price: 7800, location: "Cedar Hill Drive 9", city: "Austin", type: "villa",
-    bedrooms: 6, bathrooms: 5, area_sqft: 4600,
-    images: ["https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1600&q=80","https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80","https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=80"],
-    amenities: ["Pool","Garden","Parking","Pet Friendly","Air Conditioning","Furnished"], status: "approved", owner_name: "Daniel Okafor", owner_phone: "+1 (555) 771-2210", created_at: now()
+    id: "property-2", owner_id: null, title: "Spacious 3BHK Family Home in Guntur",
+    description: "Well-planned family home in Guntur with convenient access to local amenities.",
+    price: 22000, location: "Brodipet, Guntur, Andhra Pradesh", city: "Guntur", type: "house",
+    bedrooms: 3, bathrooms: 2, area_sqft: 1650,
+    images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80","https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1600&q=80"],
+    amenities: ["Parking","Water Supply","Security"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00002", created_at: now()
   },
   {
-    id: "property-3", owner_id: null, title: "Minimal Studio in Old Town",
-    description: "Compact, thoughtfully designed studio with built-in storage, a Murphy bed and a south-facing window seat. Utilities included.",
-    price: 1150, location: "Rue Vieille 18", city: "Lisbon", type: "studio",
-    bedrooms: 1, bathrooms: 1, area_sqft: 420,
+    id: "property-3", owner_id: null, title: "Premium 3BHK Villa in Mangalagiri",
+    description: "Spacious villa in Mangalagiri suited for families seeking a peaceful residential setting.",
+    price: 30000, location: "Mangalagiri, Andhra Pradesh", city: "Mangalagiri", type: "villa",
+    bedrooms: 3, bathrooms: 3, area_sqft: 2100,
+    images: ["https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1600&q=80","https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80"],
+    amenities: ["Parking","Garden","Security"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00003", created_at: now()
+  },
+  {
+    id: "property-4", owner_id: null, title: "Comfortable 2BHK Home in Amaravati",
+    description: "Practical rental home in Amaravati with modern essentials for comfortable living.",
+    price: 16000, location: "Amaravati, Andhra Pradesh", city: "Amaravati", type: "house",
+    bedrooms: 2, bathrooms: 2, area_sqft: 1300,
+    images: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1600&q=80","https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=1600&q=80"],
+    amenities: ["Parking","Water Supply","Power Backup"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00004", created_at: now()
+  },
+  {
+    id: "property-5", owner_id: null, title: "Modern 2BHK Apartment in Visakhapatnam",
+    description: "Modern apartment option in Visakhapatnam with convenient residential amenities.",
+    price: 24000, location: "MVP Colony, Visakhapatnam, Andhra Pradesh", city: "Visakhapatnam", type: "apartment",
+    bedrooms: 2, bathrooms: 2, area_sqft: 1250,
     images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1600&q=80","https://images.unsplash.com/photo-1505873242700-f289a29e1e0f?w=1600&q=80"],
-    amenities: ["WiFi","Furnished","Heating","Laundry"], status: "approved", owner_name: "Ines Moreira", owner_phone: "+351 912 004 118", created_at: now()
+    amenities: ["Parking","Security","Elevator"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00005", created_at: now()
   },
   {
-    id: "property-4", owner_id: null, title: "Glass House at Pine Ridge",
-    description: "Architect-designed glass and timber home overlooking the valley. Open-plan living, wood stove and a wraparound deck.",
-    price: 5200, location: "Pine Ridge Road 3", city: "Portland", type: "house",
-    bedrooms: 4, bathrooms: 3, area_sqft: 2900,
-    images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80","https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1600&q=80","https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1600&q=80"],
-    amenities: ["Garden","Parking","Fireplace","Pet Friendly","Dishwasher"], status: "approved", owner_name: "Rowan Keller", owner_phone: "+1 (555) 330-7712", created_at: now()
+    id: "property-6", owner_id: null, title: "Family-Friendly 3BHK in Tirupati",
+    description: "Spacious rental home in Tirupati with convenient access to local services.",
+    price: 21000, location: "Tiruchanoor Road, Tirupati, Andhra Pradesh", city: "Tirupati", type: "house",
+    bedrooms: 3, bathrooms: 2, area_sqft: 1750,
+    images: ["https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1600&q=80","https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1600&q=80"],
+    amenities: ["Parking","Water Supply","Security"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00006", created_at: now()
   },
   {
-    id: "property-5", owner_id: null, title: "Riverside Two-Bed Apartment",
-    description: "Quiet second-floor apartment facing the river, with a long balcony, in-unit laundry and secure bike storage.",
-    price: 1980, location: "Quay Walk 77", city: "Chicago", type: "apartment",
-    bedrooms: 2, bathrooms: 1, area_sqft: 960,
-    images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1600&q=80","https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1600&q=80","https://images.unsplash.com/photo-1556909212-d5b604d0c90d?w=1600&q=80"],
-    amenities: ["Balcony","Laundry","Elevator","WiFi","Gym"], status: "approved", owner_name: "Priya Raman", owner_phone: "+1 (555) 660-4413", created_at: now()
-  },
-  {
-    id: "property-6", owner_id: null, title: "The Ochre Courtyard House",
-    description: "Restored courtyard house with terracotta tiling, a fig tree patio and shaded roof terrace. Three bedrooms across two wings.",
-    price: 3100, location: "Callejon del Sol 5", city: "Seville", type: "house",
-    bedrooms: 3, bathrooms: 2, area_sqft: 1740,
-    images: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1600&q=80","https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=1600&q=80","https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=1600&q=80"],
-    amenities: ["Garden","Air Conditioning","Furnished","Rooftop"], status: "approved", owner_name: "Alvaro Ruiz", owner_phone: "+34 655 902 331", created_at: now()
-  },
-  {
-    id: "property-7", owner_id: null, title: "Skyline Penthouse 32B",
-    description: "Top-floor penthouse with 270-degree city views, private lift access, concierge and a resident-only sky lounge.",
-    price: 9400, location: "Meridian Tower, Level 32", city: "New York", type: "apartment",
-    bedrooms: 3, bathrooms: 3, area_sqft: 2200,
-    images: ["https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1600&q=80","https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1600&q=80","https://images.unsplash.com/photo-1560448075-bb485b067938?w=1600&q=80"],
-    amenities: ["Concierge","Gym","Elevator","Air Conditioning","Parking","Rooftop"], status: "approved", owner_name: "Celeste Hwang", owner_phone: "+1 (555) 118-9021", created_at: now()
-  },
-  {
-    id: "property-8", owner_id: null, title: "Garden Studio Annexe",
-    description: "Detached studio at the end of a walled garden. Underfloor heating, kitchenette and a private entrance off the lane.",
-    price: 890, location: "Bramble Lane 12A", city: "Bristol", type: "studio",
-    bedrooms: 1, bathrooms: 1, area_sqft: 380,
-    images: ["https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=1600&q=80","https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1600&q=80"],
-    amenities: ["Garden","Heating","WiFi","Furnished"], status: "approved", owner_name: "Tom Whitaker", owner_phone: "+44 7700 900 421", created_at: now()
-  },
-  {
-    id: "property-9", owner_id: null, title: "Lakefront Villa Aurora",
-    description: "Private jetty, sauna and five bedrooms across two floors of pale pine. Available on twelve-month terms.",
-    price: 6300, location: "Lakeside Way 1", city: "Zurich", type: "villa",
-    bedrooms: 5, bathrooms: 4, area_sqft: 3800,
-    images: ["https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1600&q=80","https://images.unsplash.com/photo-1600607687644-c7171b42498b?w=1600&q=80","https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1600&q=80"],
-    amenities: ["Pool","Garden","Parking","Fireplace","Furnished","Dishwasher"], status: "approved", owner_name: "Nadia Brunner", owner_phone: "+41 78 220 4410", created_at: now()
-  },
-  {
-    id: "property-10", owner_id: null, title: "Warehouse Conversion Unit 7",
-    description: "Raw brick, steel beams and a mezzanine bedroom in a converted textile warehouse. Freight lift and 24/7 access.",
-    price: 2150, location: "Mill Yard 7", city: "Manchester", type: "apartment",
-    bedrooms: 1, bathrooms: 1, area_sqft: 1400,
-    images: ["https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=1600&q=80","https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=1600&q=80","https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=1600&q=80"],
-    amenities: ["WiFi","Elevator","Heating","Pet Friendly"], status: "approved", owner_name: "Owen Blake", owner_phone: "+44 7700 900 118", created_at: now()
-  },
-  {
-    id: "property-11", owner_id: null, title: "Palm Court Family Home",
-    description: "Single-storey family home with a shaded veranda, double carport and a school two streets away.",
-    price: 2750, location: "Palm Court 24", city: "Miami", type: "house",
-    bedrooms: 4, bathrooms: 2, area_sqft: 2100,
-    images: ["https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1600&q=80","https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1600&q=80","https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=1600&q=80"],
-    amenities: ["Parking","Garden","Air Conditioning","Pet Friendly","Laundry"], status: "approved", owner_name: "Grace Alvarado", owner_phone: "+1 (555) 902-3388", created_at: now()
-  },
-  {
-    id: "property-12", owner_id: null, title: "Nordic Micro-Studio 04",
-    description: "Efficient 30 m2 studio in a new co-living block, with shared roof terrace, gym and weekly cleaning included.",
-    price: 1020, location: "Norrbro 40", city: "Copenhagen", type: "studio",
-    bedrooms: 1, bathrooms: 1, area_sqft: 330,
+    id: "property-7", owner_id: null, title: "Affordable 1BHK in Kakinada",
+    description: "Compact and comfortable rental home in Kakinada for students or working professionals.",
+    price: 10000, location: "Sarpavaram, Kakinada, Andhra Pradesh", city: "Kakinada", type: "apartment",
+    bedrooms: 1, bathrooms: 1, area_sqft: 700,
     images: ["https://images.unsplash.com/photo-1554995207-c18c203602cb?w=1600&q=80","https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1600&q=80"],
-    amenities: ["Gym","Rooftop","WiFi","Furnished","Laundry"], status: "approved", owner_name: "Freja Lund", owner_phone: "+45 30 22 88 14", created_at: now()
+    amenities: ["Water Supply","Security"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00007", created_at: now()
+  },
+  {
+    id: "property-8", owner_id: null, title: "Elegant 2BHK Apartment in Rajahmundry",
+    description: "Well-maintained apartment in Rajahmundry with practical amenities for everyday living.",
+    price: 15000, location: "Danavaipeta, Rajahmundry, Andhra Pradesh", city: "Rajahmundry", type: "apartment",
+    bedrooms: 2, bathrooms: 2, area_sqft: 1100,
+    images: ["https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1600&q=80","https://images.unsplash.com/photo-1556909212-d5b604d0c90d?w=1600&q=80"],
+    amenities: ["Parking","Lift","Security"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00008", created_at: now()
+  },
+  {
+    id: "property-9", owner_id: null, title: "Spacious 2BHK Rental in Nellore",
+    description: "Comfortable city home in Nellore with convenient access to local facilities.",
+    price: 14000, location: "Magunta Layout, Nellore, Andhra Pradesh", city: "Nellore", type: "house",
+    bedrooms: 2, bathrooms: 2, area_sqft: 1350,
+    images: ["https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=80","https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1600&q=80"],
+    amenities: ["Parking","Water Supply","Power Backup"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00009", created_at: now()
+  },
+  {
+    id: "property-10", owner_id: null, title: "Modern 2BHK Home in Kurnool",
+    description: "Simple modern rental home in Kurnool designed for comfortable city living.",
+    price: 13000, location: "Nandyal Road, Kurnool, Andhra Pradesh", city: "Kurnool", type: "apartment",
+    bedrooms: 2, bathrooms: 2, area_sqft: 1150,
+    images: ["https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=1600&q=80","https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=1600&q=80"],
+    amenities: ["Parking","Security","Water Supply"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00010", created_at: now()
+  },
+  {
+    id: "property-11", owner_id: null, title: "Budget 1BHK Home in Kadapa",
+    description: "Affordable rental option in Kadapa with essential amenities.",
+    price: 9000, location: "RIMS Road, Kadapa, Andhra Pradesh", city: "Kadapa", type: "house",
+    bedrooms: 1, bathrooms: 1, area_sqft: 750,
+    images: ["https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=1600&q=80","https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1600&q=80"],
+    amenities: ["Water Supply","Parking"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00011", created_at: now()
+  },
+  {
+    id: "property-12", owner_id: null, title: "Family 3BHK House in Anantapur",
+    description: "Spacious family rental in Anantapur with practical living space and amenities.",
+    price: 17000, location: "Ramachandra Nagar, Anantapur, Andhra Pradesh", city: "Anantapur", type: "house",
+    bedrooms: 3, bathrooms: 2, area_sqft: 1600,
+    images: ["https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=1600&q=80","https://images.unsplash.com/photo-1600607687644-c7171b42498b?w=1600&q=80"],
+    amenities: ["Parking","Garden","Water Supply"], status: "approved", owner_name: "HouseHunt Owner", owner_phone: "+91 90000 00012", created_at: now()
   },
 ];
 
